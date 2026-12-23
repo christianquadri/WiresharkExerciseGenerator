@@ -1,0 +1,26 @@
+# Due perdite deterministiche su circa 60 segmenti originali.
+# Gli indici contano i tentativi di invio dati, incluse le ritrasmissioni.
+# Ricevitore veloce: evidenziare dupACK e fast retransmit.
+seed: 102
+flow_list:
+  - flow_template:
+      tag: tcp_perdite_contenute
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.168.10.10
+        client_port: 41002
+        server_ip: 10.10.0.20
+        server_port: 5002
+        mss: 1000
+        app_bytes_to_send: 60000
+        init_client_window: 64000
+        init_server_window: 64000
+        app_read_rate_server: 10000000
+        window_scaling: false
+        enable_sack: false
+        fast_retx: true
+        loss_prob_c2s: 0
+        drop_data_c2s: [12, 36]
+        propagation_delay_ms: 10
+        rto_timer: 1
+        duration: 30

@@ -1,4 +1,5 @@
 seed: 42
+flow_overlap_ms: 20  # overlap between successive captured flows; 0 disables it
 flow_list:
   # FIRST EXAMPLE
   - flow_template:
@@ -6,10 +7,14 @@ flow_list:
       flow_generator: "TCP_client_server"  # flow template name (case-insensitive)
       flows_to_generate: 1         # number of flows to generate between the same client and server pair (if missing, will default to 1)
       flow_parameters:
+        init_client_window: 131072  # receive buffer in bytes; also supported for HTTP
+        window_scaling: true  # omit window_scale for automatic selection
+        # window_scale: 2     # optional: shift 2 means multiplier 4
+        propagation_delay_ms: 5  # per link; two links between client and server
         client_ip: "192.168.0.10"
         client_port: 40000        # if flows_to_generate > 1, client ports will be drawn from a range
         server_ip: "10.0.0.20"
-        server_port: 5432         # if flows_to_generate > 1, server ports will be drawn from a range
+        server_port: 5432         # if flows_to_generate > 1, server port is preserved
         enable_sack: False
         loss_prob_c2s: 0.25
         fast_retx: True
@@ -23,10 +28,14 @@ flow_list:
       flow_generator: "TCP_client_server"  # flow template name (case-insensitive)
       flows_to_generate: 3        # number of flows to generate between the same client and server pair (if missing, will default to 1)
       flow_parameters:
+        init_client_window: 131072  # receive buffer in bytes; also supported for HTTP
+        window_scaling: true  # omit window_scale for automatic selection
+        # window_scale: 2     # optional: shift 2 means multiplier 4
+        propagation_delay_ms: 5  # per link; two links between client and server
         client_ip: "192.168.0.10"
         client_port: 30000        # if flows_to_generate > 1, client ports will be drawn from a range
         server_ip: "10.0.0.20"
-        server_port: 22         # if flows_to_generate > 1, server ports will be drawn from a range
+        server_port: 22         # if flows_to_generate > 1, server port is preserved
         enable_sack: True
         loss_prob_c2s: 0.25
         fast_retx: True
@@ -40,12 +49,17 @@ flow_list:
       flow_generator: "HTTP_request_reply"  # flow template name (case-insensitive)
       flows_to_generate: 1        # number of flows to generate between the same client and server pair
       flow_parameters:
+        init_client_window: 131072  # receive buffer in bytes; also supported for HTTP
+        window_scaling: true  # omit window_scale for automatic selection
+        # window_scale: 2     # optional: shift 2 means multiplier 4
+        propagation_delay_ms: 5  # per link; two links between client and server
         client_ip: "192.168.0.10"
         client_port: 40000        # if flows_to_generate > 1, client ports will be drawn from a range [10000, 50000]
         server_ip: "10.0.0.20"
-        server_port: 8080         # if flows_to_generate > 1, server ports will be drawn from a list of well-known ports
+        server_port: 8080         # if flows_to_generate > 1, server port is preserved
         mss: 536
-        ip_fragsize: 1400
+        max_ip_payload: 1400
+        app_read_rate_client: 0  # bytes/s; 0 reads immediately, positive values simulate a slow client
         http_body_resp_size: 7500
   # FORTH EXAMPLE
   - flow_template:
@@ -53,10 +67,15 @@ flow_list:
       flow_generator: "HTTP_request_reply"  # flow template name (case-insensitive)
       flows_to_generate: 1        # number of flows to generate between the same client and server pair
       flow_parameters:
+        init_client_window: 131072  # receive buffer in bytes; also supported for HTTP
+        window_scaling: false  # omit window_scale for automatic selection
+        # window_scale: 2     # optional: shift 2 means multiplier 4
+        propagation_delay_ms: 5  # per link; two links between client and server
         client_ip: "192.168.0.10"
         client_port: 40002        # if flows_to_generate > 1, client ports will be drawn from a range
         server_ip: "10.0.0.20"
-        server_port: 80         # if flows_to_generate > 1, server ports will be drawn from a list of well-known ports
+        server_port: 80         # if flows_to_generate > 1, server port is preserved
         mss: 1000
-        ip_fragsize: 720
+        max_ip_payload: 720
+        app_read_rate_client: 0  # bytes/s; 0 reads immediately, positive values simulate a slow client
         http_body_resp_size: 12500

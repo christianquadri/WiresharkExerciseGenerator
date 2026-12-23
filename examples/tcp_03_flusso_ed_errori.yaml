@@ -1,0 +1,26 @@
+# Controllo di flusso e recupero delle perdite nello stesso trasferimento.
+# Il primo tentativo perso forza un RTO; il consumatore lento limita poi la finestra.
+# Distinguere aggiornamenti della finestra, informazioni SACK e ritrasmissioni.
+seed: 103
+flow_list:
+  - flow_template:
+      tag: tcp_flusso_ed_errori
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.168.10.10
+        client_port: 41003
+        server_ip: 10.10.0.20
+        server_port: 5003
+        mss: 1000
+        app_bytes_to_send: 24000
+        init_client_window: 16000
+        init_server_window: 4000
+        app_read_rate_server: 2000
+        window_scaling: false
+        enable_sack: false
+        fast_retx: true
+        loss_prob_c2s: 0
+        drop_data_c2s: [1, 10, 18]
+        propagation_delay_ms: 5
+        rto_timer: 1
+        duration: 60

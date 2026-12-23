@@ -1,0 +1,20 @@
+# Il percorso lungo occupa un datagramma UDP frammentato in più pacchetti IP.
+# Perderne un solo frammento impedisce la consegna dell'intero percorso.
+# Il comando è soltanto testo: non viene eseguito.
+seed: 202
+flow_list:
+  - flow_template:
+      tag: udp_perdita_frammento
+      flow_generator: UDP_command_echo
+      flow_parameters:
+        client_ip: 192.168.20.10
+        server_ip: 10.20.0.20
+        client_port: 42002
+        server_port: 9000
+        command: 'cat /var/log/applicazione/esempi/archivio/2026/dicembre/report-dettagliato-della-simulazione.txt | wc -l'
+        send_interval_ms: 100
+        propagation_delay_ms: 10
+        ip_frag: true
+        MAX_IP_PAYLOAD: 64
+        drop_ip_c2s: [3]
+        duration: 5

@@ -1,0 +1,23 @@
+# Un'unica connessione TCP: il client invia 6 kB e il server 24 kB.
+# Gli indici delle perdite contano i tentativi con dati per ciascun verso.
+seed: 106
+flow_list:
+  - flow_template:
+      tag: tcp_bidirezionale_asimmetrico
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_port: 41006
+        server_port: 5006
+        mss: 1000
+        app_bytes_to_send: 6000
+        app_bytes_to_send_server: 24000
+        app_read_rate_server: 10000000
+        init_client_window: 32000
+        init_server_window: 32000
+        window_scaling: false
+        enable_sack: true
+        drop_data_c2s: [1]
+        drop_data_s2c: [8]
+        propagation_delay_ms: 10
+        rto_timer: 1
+        duration: 10

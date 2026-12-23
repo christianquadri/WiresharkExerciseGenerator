@@ -1,0 +1,16 @@
+seed: 42
+flow_list:
+  - flow_template:
+      tag: http_slow_client
+      flow_generator: HTTP_request_reply
+      flow_parameters:
+        client_ip: 192.168.0.10
+        client_port: 40000
+        server_ip: 10.0.0.20
+        server_port: 80
+        mss: 512
+        init_client_window: 512
+        app_read_rate_client: 200
+        http_body_resp_size: 6000
+        window_scaling: false
+        duration: 120

@@ -1,0 +1,10 @@
+.git
+.venv
+.ns3
+.idea
+out
+exams
+__pycache__
+**/__pycache__
+*.pyc
+.DS_Store

@@ -1,0 +1,19 @@
+seed: 42
+flow_list:
+  - flow_template:
+      tag: http_ip_frag
+      flow_generator: HTTP_request_reply
+      flow_parameters:
+        client_ip: 192.168.0.10
+        client_port: 40000
+        server_ip: 10.0.0.20
+        server_port: 80
+        init_client_window: 16000
+        init_server_window: 16000
+        propagation_delay_ms: 10
+        mss: 4100
+        max_ip_payload: 600
+        app_read_rate_client: 20000
+        http_body_resp_size: 20000
+        window_scaling: false
+        duration: 120

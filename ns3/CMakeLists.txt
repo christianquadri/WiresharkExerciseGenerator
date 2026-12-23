@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(wireshark_exercises LANGUAGES CXX)
+find_package(ns3 3.44 EXACT REQUIRED)
+add_executable(exercise-runner exercise-runner.cc)
+target_compile_features(exercise-runner PRIVATE cxx_std_20)
+target_link_libraries(exercise-runner PRIVATE ns3::core ns3::internet ns3::point-to-point)

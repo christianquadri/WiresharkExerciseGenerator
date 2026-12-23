@@ -1,0 +1,24 @@
+# Solo controllo di flusso: il buffer server contiene un solo MSS.
+# Cercare Window Full, Zero Window, aggiornamenti di finestra e ripresa.
+seed: 101
+flow_list:
+  - flow_template:
+      tag: tcp_server_lento
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.168.10.10
+        client_port: 41001
+        server_ip: 10.10.0.20
+        server_port: 5001
+        mss: 1000
+        app_bytes_to_send: 12000
+        init_client_window: 16000
+        init_server_window: 1000
+        app_read_rate_server: 500
+        window_scaling: false
+        enable_sack: false
+        fast_retx: true
+        loss_prob_c2s: 0
+        propagation_delay_ms: 5
+        rto_timer: 1
+        duration: 60

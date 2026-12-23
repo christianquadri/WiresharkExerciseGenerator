@@ -42,5 +42,8 @@ pip-delete-this-directory.txt
 
 
 /out
-
+/exams
 .DS_Store
+
+# Locally built ns-3 sources, libraries and runner
+/.ns3/

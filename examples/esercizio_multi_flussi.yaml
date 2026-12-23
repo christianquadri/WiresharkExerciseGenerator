@@ -1,0 +1,100 @@
+seed: 1143
+timestamp_precision_s: 0.001  # 1 ms, valore predefinito
+flow_overlap_ms: 20
+flow_list:
+  - flow_template:
+      tag: http_ip_frag
+      flow_generator: HTTP_request_reply
+      flow_parameters:
+        client_ip: 192.0.2.10
+        client_port: 52001
+        server_ip: 198.51.100.21
+        server_port: 8080
+        init_client_window: 16000
+        init_server_window: 16000
+        propagation_delay_ms: 10
+        mss: 6100
+        max_ip_payload: 1200
+        app_read_rate_client: 20000
+        http_body_resp_size: 20000
+        window_scaling: true
+        window_scale: 6
+        duration: 120
+  - flow_template:
+      tag: tcp_perdite_sack
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.0.2.10
+        client_port: 52002
+        server_ip: 198.51.100.22
+        server_port: 62002
+        mss: 1000
+        app_bytes_to_send: 60000
+        init_client_window: 64000
+        init_server_window: 64000
+        app_read_rate_server: 10000000
+        window_scaling: false
+        enable_sack: true
+        fast_retx: true
+        loss_prob_c2s: 0
+        drop_data_c2s: [16, 18, 30]
+        propagation_delay_ms: 10
+        rto_timer: 1
+        duration: 10
+  - flow_template:
+      tag: tcp_flusso_ed_errori
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.0.2.10
+        client_port: 52003
+        server_ip: 198.51.100.23
+        server_port: 8080
+        mss: 1000
+        app_bytes_to_send: 24000
+        init_client_window: 16000
+        init_server_window: 4000
+        app_read_rate_server: 2000
+        window_scaling: false
+        enable_sack: false
+        fast_retx: true
+        loss_prob_c2s: 0
+        drop_data_c2s: [1, 5, 14]
+        propagation_delay_ms: 5
+        rto_timer: 1
+        duration: 60
+  - flow_template:
+      tag: tcp_perdite_contenute
+      flow_generator: TCP_client_server
+      flow_parameters:
+        client_ip: 192.0.2.14
+        client_port: 52004
+        server_ip: 198.51.100.24
+        server_port: 62004
+        mss: 1000
+        app_bytes_to_send: 60000
+        init_client_window: 64000
+        init_server_window: 64000
+        app_read_rate_server: 10000000
+        window_scaling: false
+        enable_sack: false
+        fast_retx: true
+        loss_prob_c2s: 0.1
+        drop_data_c2s: [20]
+        propagation_delay_ms: 10
+        rto_timer: 1
+        duration: 30
+  - flow_template:
+      tag: http_get_post
+      flow_generator: HTTP_get_then_post
+      flow_parameters:
+        client_port: 41007
+        server_port: 80
+        mss: 1300
+        http_body_resp_size: 16500
+        http_post_body_size: 1400
+        loss_prob_c2s: 0.2
+        loss_prob_s2c: 0.1
+        ip_frag: true
+        propagation_delay_ms: 10
+        duration: 10
+        max_ip_payload: 500

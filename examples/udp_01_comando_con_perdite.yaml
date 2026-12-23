@@ -1,0 +1,18 @@
+# Un datagramma per blocco: "ls ", "-l ", "/usr/local/bin".
+# Il secondo pacchetto IP si perde: il server riceve "ls /usr/local/bin".
+# Il comando è soltanto testo: non viene eseguito.
+seed: 201
+flow_list:
+  - flow_template:
+      tag: udp_comando_con_perdite
+      flow_generator: UDP_command_echo
+      flow_parameters:
+        client_ip: 192.168.20.10
+        server_ip: 10.20.0.20
+        client_port: 42001
+        server_port: 9000
+        command: 'ls -l /usr/local/bin'
+        send_interval_ms: 100
+        propagation_delay_ms: 10
+        drop_ip_c2s: [2]
+        duration: 5

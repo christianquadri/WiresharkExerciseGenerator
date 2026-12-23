@@ -1,0 +1,9 @@
+services:
+  generator:
+    build: .
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    network_mode: none
+    volumes:
+      - .:/inputs:ro
+      - ./wireshark_exercise_generator:/app/wireshark_exercise_generator:ro
+      - ./out:/app/out

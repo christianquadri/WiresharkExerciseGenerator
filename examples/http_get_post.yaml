@@ -1,0 +1,19 @@
+# Il client aspetta l'intera risposta al GET prima di inviare la POST.
+# Il body del GET contiene byte ASCII casuali riproducibili dal seed.
+seed: 107
+flow_list:
+  - flow_template:
+      tag: http_get_post
+      flow_generator: HTTP_get_then_post
+      flow_parameters:
+        client_port: 41007
+        server_port: 80
+        mss: 1300
+        http_body_resp_size: 6500
+        http_post_body_size: 1400
+        loss_prob_c2s: 0.2
+        loss_prob_s2c: 0.1
+        ip_frag: true
+        propagation_delay_ms: 10
+        duration: 10
+        max_ip_payload: 500
